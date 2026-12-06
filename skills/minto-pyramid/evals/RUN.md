@@ -11,6 +11,8 @@
 
 Для быстрой проверки изменений начни с 4, 8, 11–14, 20 и 23. Сравни пары 11 и 12 (правка и оценка), 17 и 18 (цитата и пересчёт), 23 и 24 (разбор и исправление по одному отчёту).
 
+Для проверки порядка подачи используй случаи 1 и 29–33. В 29 автор не называет формат, в 30 явно выбирает классический, а в 33 просит обратную пирамиду. В 31 обязательное условие должно остаться в первой фразе. В 32 нужна только оценка порядка. Проверь, что без последних справочных подробностей остаются и решение, и всё необходимое для его обоснования.
+
 ## Автоматический выбор
 
 В [trigger_evals.json](trigger_evals.json) есть запросы, где навык нужен, и похожие запросы, где он лишний. Каждый запрос запускай в новом контексте с обычным каталогом навыков. Передавай только `query`, без имени навыка, подсказок и ожидаемого `should_trigger`.
@@ -26,7 +28,7 @@
 ```sh
 creator="$HOME/.agents/skills/stefania-skill-creator/scripts"
 work="$(mktemp -d)"
-python3 -B "$creator/eval_plan.py" --skill-path "$PWD" --eval-set evals/evals.json --workspace "$work/plan" --max-calls 64 --output "$work/plan.json"
+python3 -B "$creator/eval_plan.py" --skill-path "$PWD" --eval-set evals/evals.json --workspace "$work/plan" --max-calls 66 --output "$work/plan.json"
 python3 -B "$creator/prepare_eval_run.py" --skill-path "$PWD" --eval-set evals/evals.json --eval-id 23 --workspace "$work/case-23"
 printf '%s\n' "$work/case-23/worker/task.json"
 ```
